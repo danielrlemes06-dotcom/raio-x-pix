@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Decodifique, entenda, valide e gere códigos Pix Copia e Cola (BR Code) direto no seu navegador, sem enviar dados para lugar nenhum."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Raio-X do Pix</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <p class="eyebrow">Pix Copia e Cola · BR Code</p>
+        <h1>Raio-X do Pix</h1>
+        <p class="tagline">
+          Decodifique, entenda e gere códigos Pix Copia e Cola — tudo no seu navegador.
+        </p>
+        <p class="privacy-note">Nenhum dado sai do seu navegador. Sem cadastro, sem analytics.</p>
+      </header>
+
+      <main>
+        <div class="tabs" role="tablist" aria-label="Ferramentas do Raio-X do Pix">
+          <button
+            id="tab-decode"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-decode"
+            tabindex="0"
+          >
+            Decodificar
+          </button>
+          <button
+            id="tab-generate"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-generate"
+            tabindex="-1"
+          >
+            Gerar
+          </button>
+        </div>
+
+        <section
+          id="panel-decode"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-decode"
+          tabindex="0"
+        >
+          <form id="decode-form" class="card" novalidate>
+            <label class="field-label" for="decode-input">Código Pix Copia e Cola</label>
+            <textarea
+              id="decode-input"
+              class="code-input"
+              name="pix-code"
+              rows="4"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Cole aqui o BR Code completo…"
+            ></textarea>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Analisar código</button>
+              <button type="button" id="decode-example" class="btn btn-secondary">
+                Usar exemplo
+              </button>
+            </div>
+          </form>
+
+          <p id="decode-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+          <div id="decode-output" class="stack">
+            <p class="empty-state">
+              Cole um código Pix Copia e Cola ou toque em <strong>Usar exemplo</strong> para ver
+              cada campo colorido e o que ele significa.
+            </p>
+          </div>
+
+          <aside
+            id="decode-explanation"
+            class="card explain-card"
+            aria-label="Explicação do campo selecionado"
+            aria-live="polite"
+          >
+            <p class="hint">
+              Toque em um trecho colorido do código para ver o que ele significa.
+            </p>
+          </aside>
+        </section>
+
+        <section
+          id="panel-generate"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-generate"
+          tabindex="0"
+          hidden
+        >
+          <form id="generate-form" class="card" novalidate>
+            <div class="field">
+              <label class="field-label" for="gen-key">Chave Pix</label>
+              <input
+                id="gen-key"
+                name="key"
+                type="text"
+                inputmode="email"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="chave@exemplo.test"
+              />
+              <p class="hint">
+                Obrigatória. CPF, CNPJ, e-mail, telefone ou chave aleatória — até 77 caracteres
+                ASCII, sem espaços.
+              </p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="gen-name">Nome do recebedor</label>
+                <input
+                  id="gen-name"
+                  name="name"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Loja Exemplo"
+                />
+                <p class="hint">Obrigatório. Até 25 caracteres; acentos são removidos.</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="gen-city">Cidade</label>
+                <input
+                  id="gen-city"
+                  name="city"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Cidade Teste"
+                />
+                <p class="hint">Obrigatória. Até 15 caracteres; acentos são removidos.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="gen-amount">Valor (opcional)</label>
+                <input
+                  id="gen-amount"
+                  name="amount"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="10,50"
+                />
+                <p class="hint">
+                  Opcional. Até duas casas decimais; aceita vírgula ou ponto. Se vazio, quem paga
+                  informa o valor.
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="gen-txid">Identificador (opcional)</label>
+                <input
+                  id="gen-txid"
+                  name="txid"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="***"
+                />
+                <p class="hint">
+                  Opcional. Até 25 letras e números, sem espaços. Se vazio, usa ***.
+                </p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="gen-description">Descrição (opcional)</label>
+              <input
+                id="gen-description"
+                name="description"
+                type="text"
+                autocomplete="off"
+                placeholder="Pagamento de teste"
+              />
+              <p class="hint">
+                Opcional. Até 72 caracteres; acentos são removidos. Também precisa caber no campo
+                26 junto com a chave.
+              </p>
+            </div>
+
+            <p id="generate-error" class="form-error" role="alert" hidden></p>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Gerar código</button>
+              <button type="button" id="generate-example" class="btn btn-secondary">
+                Usar exemplo
+              </button>
+            </div>
+          </form>
+
+          <p id="generate-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+          <div id="generate-output" class="stack" hidden>
+            <section class="card result-card" aria-labelledby="generated-title">
+              <h2 id="generated-title">Código gerado</h2>
+              <code id="generated-code" class="generated-code"></code>
+              <div class="actions">
+                <button type="button" id="copy-code" class="btn btn-primary">
+                  Copiar código
+                </button>
+              </div>
+              <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="card qr-card" aria-labelledby="qr-title">
+              <h2 id="qr-title">QR Code</h2>
+              <div id="qr-container" class="qr-container"></div>
+              <p class="hint">
+                Aponte a câmera do aplicativo do banco para pagar. Este QR Code nunca sai do seu
+                navegador.
+              </p>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          O Raio-X do Pix funciona inteiramente no seu navegador. Nenhum código é enviado, salvo
+          ou compartilhado. Conferir o CRC não garante que o pagamento é seguro: confira sempre o
+          recebedor e o valor no aplicativo do seu banco.
+        </p>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript-warning">Ative o JavaScript para usar o Raio-X do Pix.</p>
+    </noscript>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
